@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Trench Turbo</title>
+<link rel="stylesheet" href="popup.css">
+<script src="../src/links.js" defer></script>
+<script src="../src/receipts.js" defer></script>
+<script src="popup.js" defer></script>
+</head>
+<body>
+
+<header>
+  <svg class="mark" viewBox="3 3 10 10" aria-hidden="true"><path d="M3 3l8 5-8 5zM11 3h2v10h-2z"/></svg>
+  <div class="name">
+    <h1>Trench Turbo</h1>
+    <p id="status" role="status"></p>
+  </div>
+  <button class="switch" id="on" role="switch" aria-label="Trench Turbo"></button>
+</header>
+
+<main>
+  <section id="speed" aria-label="Your speed" hidden>
+    <p class="wait"><span id="wait"></span><span class="unit">s</span></p>
+    <p class="says" id="says"></p>
+    <p class="took-says" id="took"></p>
+    <div class="chart">
+      <p class="key" aria-hidden="true"><span>page loading</span><b>click</b><i>wait</i></p>
+      <ol id="opens" class="play"></ol>
+    </div>
+  </section>
+
+  <section id="start" hidden>
+    <h2>Your next click is already&nbsp;loading.</h2>
+    <p id="how"></p>
+    <div class="go" id="go">
+      <button data-url="https://axiom.trade/pulse">Open Axiom</button>
+      <button data-url="https://trade.padre.gg/trenches">Open Terminal</button>
+    </div>
+  </section>
+
+  <section class="sites" aria-labelledby="sites-title">
+    <h2 id="sites-title">Speed up links to</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="extras">
+    <h2 id="dot-title">Dot on links that are ready</h2>
+    <button class="switch" id="dot" role="switch" aria-labelledby="dot-title"></button>
+  </section>
+</main>
+
+<footer>
+  <span>Your times stay on this computer.</span>
+  <a href="https://x.com/onlyterp" target="_blank" rel="noopener">@OnlyTerp</a>
+</footer>
+
+</body>
+</html>

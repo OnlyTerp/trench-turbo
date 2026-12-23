@@ -1,0 +1,12 @@
+{
+  "name": "trench-turbo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/unit/*.test.mjs",
+    "test:browser": "node --test --test-reporter=spec test/e2e/*.e2e.mjs",
+    "shots": "node tools/shots.mjs",
+    "pack": "python tools/pack.py"
+  }
+}

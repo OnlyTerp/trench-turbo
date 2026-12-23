@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Trench Turbo",
+  "version": "1.0.0",
+  "description": "Links on Axiom and Terminal open already loaded. Makes pages fast and does nothing else.",
+  "minimum_chrome_version": "123",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": [
+    "https://axiom.trade/*",
+    "https://trade.padre.gg/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://pump.fun/*",
+    "https://solscan.io/*",
+    "https://dexscreener.com/*",
+    "https://gmgn.ai/*"
+  ],
+  "background": { "service_worker": "src/engine.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://axiom.trade/*", "https://trade.padre.gg/*"],
+      "js": ["src/links.js", "src/aim.js", "src/watch.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*", "https://pump.fun/*", "https://solscan.io/*", "https://dexscreener.com/*",
+        "https://gmgn.ai/*"
+      ],
+      "js": ["src/links.js", "src/arrive.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Trench Turbo",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
